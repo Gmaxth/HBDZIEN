@@ -12,7 +12,6 @@ const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbzAW6_1DG8cNkU
 
 let wishList = [];
 
-// ดึงรายการที่ซีนเขียนไว้จาก Google Sheets มาแสดง
 async function loadWishlist() {
     const grid = document.getElementById('wishlist-grid');
     grid.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">กำลังโหลดรายการ...</div>';
@@ -88,7 +87,6 @@ async function deleteWishItem(index) {
     }
 }
 
-// โหลดข้อมูลเมื่อเปิดเว็บ
 loadWishlist();
 
 // ================= 3. เครื่องเล่นเพลง YouTube วนลูป + หน้าการ์ดเค้กวันเกิด =================
@@ -151,7 +149,6 @@ function onYouTubeIframeAPIReady() {
     });
 }
 
-// ลูกเล่นเป่าเทียนบนหน้าการ์ด
 let candleBlown = false;
 function blowCandle() {
     const flame = document.getElementById('candle-flame');
@@ -173,7 +170,6 @@ function blowCandle() {
     }
 }
 
-// กดปุ่มเปิดการ์ดเข้าสู่หน้าเว็บหลัก
 function enterSite() {
     const overlay = document.getElementById('welcome-screen');
     overlay.classList.add('opened');
