@@ -7,19 +7,33 @@ function copyDiscord() {
     setTimeout(() => { btn.textContent = "COPY"; }, 1500);
 }
 
-// ================= 2. ระบบเขียนและส่ง Wishlist =================
-const defaultWishes = [
-    "ฟิกเกอร์ / ของสะสม Furina & Teto",
-    "อัปเกรดอุปกรณ์คอม / เกมมิ่งเกียร์",
-    "กาชาออกตัวหน้าตู้ตั้งแต่ 10 โรลแรก",
-    "เวลาพักผ่อนเต็มอิ่ม + ของกินอร่อยๆ"
-];
+// ================= 2. ระบบเขียนและส่ง Wishlist (เชื่อม Google Sheets) =================
+const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbzAW6_1DG8cNkUMJFL2Ph3cpG4DSaHt4n6XGCeEUBLKwd4k_AohFXOJVdORJpHZ7jPA/exec";
 
-let wishList = JSON.parse(localStorage.getItem('zien_wishlist')) || defaultWishes;
+let wishList = [];
+
+// ดึงรายการที่ซีนเขียนไว้จาก Google Sheets มาแสดง
+async function loadWishlist() {
+    const grid = document.getElementById('wishlist-grid');
+    grid.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">กำลังโหลดรายการ...</div>';
+
+    try {
+        const res = await fetch(WISHLIST_API_URL);
+        wishList = await res.json();
+        renderWishlist();
+    } catch (err) {
+        grid.innerHTML = '<div style="color: var(--text-muted); font-size: 0.95rem;">ยังไม่มีรายการ... พิมพ์สิ่งที่อยากได้ด้านบนได้เลย!</div>';
+    }
+}
 
 function renderWishlist() {
     const grid = document.getElementById('wishlist-grid');
     grid.innerHTML = '';
+
+    if (wishList.length === 0) {
+        grid.innerHTML = '<div style="color: var(--text-muted); font-size: 0.95rem;">ยังไม่มีรายการ... พิมพ์สิ่งที่อยากได้ด้านบนได้เลย!</div>';
+        return;
+    }
 
     wishList.forEach((text, index) => {
         const item = document.createElement('div');
@@ -32,26 +46,50 @@ function renderWishlist() {
     });
 }
 
-function addWishItem(event) {
+async function addWishItem(event) {
     event.preventDefault();
     const input = document.getElementById('wish-input');
+    const submitBtn = event.target.querySelector('button');
     const newWish = input.value.trim();
 
     if (newWish !== "") {
         wishList.push(newWish);
-        localStorage.setItem('zien_wishlist', JSON.stringify(wishList));
         input.value = '';
         renderWishlist();
+
+        submitBtn.textContent = "กำลังบันทึก...";
+        submitBtn.disabled = true;
+
+        try {
+            await fetch(WISHLIST_API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "add", wish: newWish })
+            });
+        } catch (err) {
+            console.error("ส่งข้อมูลไม่สำเร็จ:", err);
+        } finally {
+            submitBtn.textContent = "ส่งรายการ";
+            submitBtn.disabled = false;
+        }
     }
 }
 
-function deleteWishItem(index) {
+async function deleteWishItem(index) {
     wishList.splice(index, 1);
-    localStorage.setItem('zien_wishlist', JSON.stringify(wishList));
     renderWishlist();
+
+    try {
+        await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "delete", index: index })
+        });
+    } catch (err) {
+        console.error("ลบข้อมูลไม่สำเร็จ:", err);
+    }
 }
 
-renderWishlist();
+// โหลดข้อมูลเมื่อเปิดเว็บ
+loadWishlist();
 
 // ================= 3. เครื่องเล่นเพลง YouTube วนลูป + หน้าการ์ดเค้กวันเกิด =================
 const playlist = [
