@@ -14,7 +14,7 @@ function copyDiscord() {
 }
 
 // ================= 2. ระบบเขียนและส่ง Wishlist (เชื่อม Google Sheets) =================
-const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbzAW6_1DG8cNkUMJFL2Ph3cpG4DSaHt4n6XGCeEUBLKwd4k_AohFXOJVdORJpHZ7jPA/exec";
+const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycby7dEHzRDR300JdDh9vNVoU9nuJVC0UA0osnHbQuueigM57vEZH_AHn7KsZ2Sc1AKMkGg/exec";
 
 let wishList = [];
 
@@ -68,6 +68,10 @@ async function addWishItem(event) {
         try {
             await fetch(WISHLIST_API_URL, {
                 method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
                 body: JSON.stringify({ action: "add", wish: newWish })
             });
         } catch (err) {
@@ -86,6 +90,10 @@ async function deleteWishItem(index) {
     try {
         await fetch(WISHLIST_API_URL, {
             method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
             body: JSON.stringify({ action: "delete", index: index })
         });
     } catch (err) {
