@@ -21,7 +21,6 @@ body {
     font-family: 'Chakra Petch', 'Noto Sans JP', sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
-    /* ปรับฟิลเตอร์สีขาวให้จางลงนิดๆ เพื่อให้เห็นรูปพื้นหลังชัดขึ้น */
     background-image: 
         linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 240, 243, 0.771)),
         url('images/bg.jpg'),
@@ -249,6 +248,8 @@ header {
 }
 
 main {
+    position: relative;
+    z-index: 10;
     max-width: 1050px;
     margin: 2.5rem auto;
     padding: 0 1.5rem;
@@ -280,6 +281,20 @@ main {
     padding: 1.8rem;
     margin-bottom: 2rem;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* ================= ลูกเล่นกล่องเนื้อหาค่อยๆ เลื่อนลอยขึ้นมาตอน Scroll ================= */
+.reveal-box {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(60px);
+    transition: opacity 0.8s ease-out, filter 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-box.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
 }
 
 /* ================= 1. โปรไฟล์ ซีน / AO10 & คำอวยพร ================= */
@@ -726,7 +741,7 @@ main {
     width: 200px;
     height: 200px;
     left: -9999px;
-    bottom: 0;
+    top: 0;
     pointer-events: none;
 }
 
@@ -837,4 +852,331 @@ footer {
     border-top: 1px solid var(--border-color);
     margin-top: 4rem;
     background: rgba(255, 255, 255, 0.55);
+}
+
+/* ================= กล่องแชทไลฟ์สตรีมฝั่งซ้าย เลื่อนขึ้นอัตโนมัติ ================= */
+.live-chat-widget {
+    position: fixed;
+    left: 20px;
+    bottom: 25px;
+    width: 310px;
+    max-height: 65vh;
+    z-index: 95;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+}
+
+@media (max-width: 1280px) {
+    .live-chat-widget {
+        display: none;
+    }
+}
+
+.chat-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: chatSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chatSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    overflow: hidden;
+}
+
+.chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chat-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: calc(100% - 46px);
+}
+
+.chat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.badge-viewer { background: #4ea8de; }
+.badge-member { background: #3b9eff; }
+.badge-mod    { background: #2b8a3e; }
+.badge-owner  { background: #e67700; }
+.badge-owner1 { background: rgb(212, 180, 0); }
+.badge-owner2 { background: rgb(255, 0, 208); }
+.badge-owner3 { background: rgb(255, 0, 0); }
+.badge-owner4 { background: rgb(255, 153, 0); }
+.badge-owner5 { background: #393939; }
+.badge-owner6 { background: #014dff; }
+
+.chat-bubble {
+    position: relative;
+    background: #ffffff;
+    color: #18181b;
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    word-wrap: break-word;
+}
+
+.chat-bubble::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 10px;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 7px solid #ffffff;
+}
+
+.chat-milestone {
+    background: linear-gradient(135deg, #12b886 0%, #099268 100%);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 14px rgba(9, 146, 104, 0.28);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.chat-milestone-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* ================= รูปความทรงจำลอยไปลอยมา & จับลากเล่นได้ (Interactive Polaroid) ================= */
+.floating-memories {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    overflow: hidden;
+}
+
+.memory-polaroid {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 8px 8px 24px 8px;
+    border: 1.5px solid rgba(230, 0, 38, 0.4);
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    opacity: 0.82;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: transform, left, top;
+    animation: floatDrift var(--duration, 18s) ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+    transition: box-shadow 0.2s, opacity 0.2s, border-color 0.2s;
+}
+
+.memory-polaroid:hover {
+    opacity: 1;
+    border-color: var(--crimson);
+    box-shadow: 0 15px 35px rgba(230, 0, 38, 0.22);
+    animation-play-state: paused;
+    z-index: 50;
+}
+
+.memory-polaroid.dragging {
+    cursor: grabbing;
+    opacity: 1;
+    animation: none !important;
+    transform: scale(1.06) rotate(0deg) !important;
+    border-color: var(--crimson);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    z-index: 99;
+}
+
+.memory-polaroid img {
+    width: var(--width, 340px);
+    height: var(--height, 195px);
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.memory-caption {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+}
+
+@keyframes floatDrift {
+    0% {
+        transform: translate(0px, 0px) rotate(var(--rot-start, -5deg));
+    }
+    50% {
+        transform: translate(var(--move-x, 25px), var(--move-y, -35px)) rotate(var(--rot-mid, 3deg));
+    }
+    100% {
+        transform: translate(var(--move-x2, -20px), var(--move-y2, -60px)) rotate(var(--rot-end, -4deg));
+    }
+}
+
+@media (max-width: 900px) {
+    .floating-memories {
+        display: none;
+    }
+}
+
+/* ================= ปุ่มลิงก์ด้านล่างไปหน้า iooee.php ================= */
+.next-page-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 2.5rem 0 1rem 0;
+}
+
+.next-page-btn {
+    display: inline-block;
+    background: var(--crimson);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.95rem 2.6rem;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 2px solid var(--crimson);
+    transform: skewX(-10deg);
+    box-shadow: 0 6px 20px var(--crimson-glow);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.next-page-btn:hover {
+    background: var(--crimson-dark);
+    transform: skewX(-10deg) translateY(-3px);
+    box-shadow: 0 10px 25px rgba(230, 0, 38, 0.35);
+}
+
+/* ================= กล่องข้อความลอยขวาไปซ้าย (ซ้อนกันได้ + จับลากได้) ================= */
+.danmaku-layer {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 22;
+    overflow-x: clip;
+}
+
+.danmaku-top {
+    top: 95px;
+    height: 290px;
+}
+
+.danmaku-box {
+    position: absolute;
+    left: 100vw;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    color: var(--text-main);
+    border: 1.5px solid var(--crimson);
+    border-left: 5px solid var(--crimson);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(230, 0, 38, 0.16);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: transform, left, top;
+    animation: flyLeft var(--fly-duration, 12s) linear forwards;
+    transition: box-shadow 0.15s;
+}
+
+.danmaku-box.crimson-style {
+    background: var(--crimson);
+    color: #ffffff;
+    border-color: var(--crimson-dark);
+}
+
+/* ตอนกดค้างไว้: หยุดวิ่งและขยายขึ้นเล็กน้อย */
+.danmaku-box.grabbed {
+    animation: none !important;
+    cursor: grabbing;
+    transform: scale(1.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    z-index: 95;
+}
+
+/* ตอนปล่อยนิ้ว/ปล่อยเมาส์: วิ่งไปต่อจากจุดที่ปล่อยจนทะลุออกซ้ายจอ */
+.danmaku-box.resumed {
+    animation: flyResume var(--resume-duration, 8s) linear forwards;
+}
+
+@keyframes flyLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-100vw - 140%));
+    }
+}
+
+@keyframes flyResume {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(var(--resume-distance, -120vw));
+    }
 }

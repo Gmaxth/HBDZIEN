@@ -45,6 +45,9 @@
         </div>
     </header>
 
+    <!-- โซนกล่องข้อความลอยตรงช่วงการ์ด HAPPY BIRTHDAY ซีน (ซ้อนกันได้ + จับลากได้) -->
+    <div id="danmaku-top" class="danmaku-layer danmaku-top"></div>
+
     <main>
         <!-- ================= 1. คำอวยพร ================= -->
         <section class="hbd-hero">
@@ -65,7 +68,7 @@
                 สุขภาพแข็งแรง ไม่ปวดหลัง มีเงินเปย์ตัวละครที่อวยกับ
             </p>
             <div class="status-text">
-                // USER: ซีน (AO10) — STATUS: LEVEL 22
+                // USER: ซีน (AO10) — STATUS: LEVEL 21
             </div>
         </section>
 
@@ -95,7 +98,7 @@
                 <!-- 1. Furina -->
                 <div class="char-card">
                     <div class="char-img-wrap">
-                        <img src="images/furina.png" alt="Furina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="images/furina.png?v=2" alt="Furina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                         <div class="img-fallback" style="display:none;">
                             [ ใส่รูป Furina ]
                             <code>images/furina.png</code>
@@ -215,7 +218,7 @@
                     <div class="img-fallback" style="display:none;">
                         /\_/\<br>
                         ( o.o )<br>
-                        > ^ <<br><br>
+                        &gt; ^ &lt;<br><br>
                         ใส่รูปไอ้ดำได้ที่<br>
                         <code>images/seeiw.png</code>
                     </div>
@@ -238,7 +241,7 @@
         <section class="box crush-box">
             <h2 class="section-title">
                 <small>SPECIAL PEPO // VRCHAT</small>
-                คนที่ชอบ
+                คนที่ชื่นชอบ
             </h2>
             <div class="crush-layout">
                 <div class="crush-photo-box">
@@ -265,6 +268,8 @@
     </main>
 
     <!-- ตัวเล่น YouTube แบบซ่อนนอกหน้าจอ -->
+    <div id="floating-memories" class="floating-memories"></div>
+    <div id="live-chat-widget" class="live-chat-widget"></div>
     <div class="yt-hidden-wrap">
         <div id="yt-player"></div>
     </div>
@@ -287,12 +292,15 @@
         </div>
     </div>
 
+    <div class="next-page-wrap">
+        <a href="iooee.php" class="next-page-btn">ดูเสร็จยังจ๊ะ</a>
+    </div>
+
     <footer>
         FOR ZIEN
     </footer>
 
     <!-- เชื่อมไฟล์ JavaScript -->
     <script src="script.js"></script>
-    
 </body>
 </html>
