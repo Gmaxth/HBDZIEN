@@ -427,8 +427,12 @@ function changeVolume(val) {
     });
 })();
 
-const shortMessages = [
-        // --- ชุดเดิม 30 ข้อความ ---
+// ================= 7. กล่องข้อความลอยซ้อนกันได้ (กดค้างหยุด/ลากได้ — ปล่อยแล้ววิ่งไปต่อ) =================
+(function initDanmaku() {
+    const zone = document.getElementById("danmaku-top");
+    if (!zone) return;
+
+    const shortMessages = [
         "🎂 HBD นะซีน!",
         "👑 LEVEL 21 UNLOCKED",
         "✨ ขอให้เป็นปีที่ดี",
@@ -459,8 +463,6 @@ const shortMessages = [
         "🌈 ยิ้มเยอะๆ นะปีนี้",
         "🏆 แบกเพื่อนด้วยล่ะ",
         "❤️ อยู่ปั่นกันไปนานๆ",
-
-        // --- ชุดใหม่ 30 ข้อความ ---
         "🎉 โตขึ้นอีกปีแล้วนะ!",
         "🎖️ Fenomeno มารายงานตัว",
         "🧳 Stay Gold ชวนออกเดินทาง",
