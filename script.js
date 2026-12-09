@@ -66,14 +66,8 @@ async function addWishItem(event) {
         submitBtn.disabled = true;
 
         try {
-            await fetch(WISHLIST_API_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8"
-                },
-                body: JSON.stringify({ action: "add", wish: newWish })
-            });
+            const url = `${WISHLIST_API_URL}?action=add&wish=${encodeURIComponent(newWish)}`;
+            await fetch(url);
         } catch (err) {
             console.error("ส่งข้อมูลไม่สำเร็จ:", err);
         } finally {
@@ -88,21 +82,14 @@ async function deleteWishItem(index) {
     renderWishlist();
 
     try {
-        await fetch(WISHLIST_API_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify({ action: "delete", index: index })
-        });
+        const url = `${WISHLIST_API_URL}?action=delete&index=${index}`;
+        await fetch(url);
     } catch (err) {
         console.error("ลบข้อมูลไม่สำเร็จ:", err);
     }
 }
 
 loadWishlist();
-
 // ================= 3. เครื่องเล่นเพลง YouTube วนลูป + หน้าการ์ดเค้กวันเกิด =================
 const playlist = [
     { title: "01. 結婚行進曲", url: "https://www.youtube.com/watch?v=emkNtKEbcGY" },
