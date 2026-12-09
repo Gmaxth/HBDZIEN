@@ -14,7 +14,7 @@ function copyDiscord() {
 }
 
 // ================= 2. ระบบเขียนและส่ง Wishlist (เชื่อม Google Sheets) =================
-const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbyAUg63Ud8miyyfqUlLMUOhqVTirVf7JP2YmxfN9vYU91kjTxxOYqheimUvccbCUBeUaQ/exec";
+const WISHLIST_API_URL = "https://script.google.com/macros/s/AKfycbx5HTTOW5nS7BVlLJZ1tCbcXRjGiN__iVFcuUInetyxVkoAoKX-gaISCwyNJucykjAU7A/exec";
 
 let wishList = [];
 
