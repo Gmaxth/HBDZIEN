@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD ซีน // AO10 // CRIMSON EDITION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- เชื่อมไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- หน้าแรก: การ์ด & เค้กวันเกิดกดเปิดเข้าเว็บ -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="card-container" id="birthday-card">
+            <div class="card-top-tag">สุขสันต์วันเกิดนะซีน</div>
+            
+            <div class="cake-stage" onclick="blowCandle()" title="คลิกที่เค้กเพื่อเป่าเทียน">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame" id="candle-flame"></div>
+                    </div>
+                    <div class="cake-layer layer-top"></div>
+                    <div class="cake-layer layer-mid"></div>
+                    <div class="cake-layer layer-bot"></div>
+                    <div class="cake-plate"></div>
+                </div>
+            </div>
+
+            <h2 class="card-title">HAPPY BIRTHDAY <span>ซีน</span></h2>
+            <p class="card-hint" id="card-hint">กดที่เค้กเพื่อเป่าเทียน หรือกดปุ่มด้านล่างเพื่อเปิดการ์ด</p>
+            
+            <button onclick="enterSite()" class="enter-btn">เปิดการ์ดเข้าสู่หน้าเว็บ &gt;&gt;</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            ซีน // HBD <span>AO10</span>
+        </div>
+        <div class="header-logo-img">
+            <img src="images/logo.png" alt="Tea Party Logo">
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= 1. คำอวยพร ================= -->
+        <section class="hbd-hero">
+            <div class="profile-badges">
+                <div class="badge-item">
+                    <span class="label">NAME //</span> ซีน
+                </div>
+                <div class="badge-item">
+                    <span class="label">DISCORD //</span> <span id="discord-id">a010_natsume</span>
+                    <button class="copy-btn" onclick="copyDiscord()" id="copy-btn">COPY</button>
+                </div>
+            </div>
+
+            <h1>HAPPY BIRTHDAY <span>ซีน</span></h1>
+            <p class="hbd-message">
+                สุขสันต์วันเกิดนะซีน! ขอให้ปีนี้เป็นปีที่โคตรเดือดและสมหวังทุกอย่างที่ตั้งใจไว้ 
+                เล่นเกมอะไรก็ขอให้ตึงมือสัสๆ กาชาไม่หลุดเรท แต่เปิดหลายครั้ง
+                สุขภาพแข็งแรง ไม่ปวดหลัง มีเงินเปย์ตัวละครที่อวยกับ
+            </p>
+            <div class="status-text">
+                // USER: ซีน (AO10) — STATUS: LEVEL 22
+            </div>
+        </section>
+
+        <!-- ================= 2. สิ่งที่อยากได้ (WISHLIST) ================= -->
+        <section class="box">
+            <h2 class="section-title">
+                <small>TARGET ACQUISITION</small>
+                สิ่งที่อยากได้ในปีนี้ (WISHLIST)
+            </h2>
+
+            <form class="wish-form" onsubmit="addWishItem(event)">
+                <input type="text" id="wish-input" class="wish-input" placeholder="พิมพ์สิ่งที่อยากได้ตรงนี้..." required>
+                <button type="submit" class="wish-submit-btn">ส่งรายการ</button>
+            </form>
+
+            <div class="wishlist-grid" id="wishlist-grid"></div>
+        </section>
+
+        <!-- ================= 3. ตัวละครอนิเมะที่ชอบ ================= -->
+        <section class="box">
+            <h2 class="section-title">
+                <small>CHARACTER GALLERY</small>
+                ตัวละครอนิเมะที่ชอบ
+            </h2>
+            
+            <div class="char-grid">
+                <!-- 1. Furina -->
+                <div class="char-card">
+                    <div class="char-img-wrap">
+                        <img src="images/furina.png" alt="Furina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-fallback" style="display:none;">
+                            [ ใส่รูป Furina ]
+                            <code>images/furina.png</code>
+                        </div>
+                    </div>
+                    <div class="char-info">
+                        <div class="char-name">Furina</div>
+                        <div class="char-series">Genshin Impact</div>
+                    </div>
+                </div>
+
+                <!-- 2. Kasane Teto -->
+                <div class="char-card">
+                    <div class="char-img-wrap">
+                        <img src="images/teto.png" alt="Kasane Teto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-fallback" style="display:none;">
+                            [ ใส่รูป Kasane Teto ]
+                            <code>images/teto.png</code>
+                        </div>
+                    </div>
+                    <div class="char-info">
+                        <div class="char-name">Kasane Teto</div>
+                        <div class="char-series">UTAU / Synthesizer V</div>
+                    </div>
+                </div>
+
+                <!-- 3. Lucy -->
+                <div class="char-card">
+                    <div class="char-img-wrap">
+                        <img src="images/aba.png" alt="Lucy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-fallback" style="display:none;">
+                            [ ใส่รูป Lucy ]
+                            <code>images/aba.png</code>
+                        </div>
+                    </div>
+                    <div class="char-info">
+                        <div class="char-name">Lucy</div>
+                        <div class="char-series">Cyberpunk</div>
+                    </div>
+                </div>
+
+                <!-- 4. ตระกูล Stay Gold -->
+                <div class="char-card">
+                    <div class="char-img-wrap">
+                        <img src="images/staygold.png" alt="Stay Gold Family" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-fallback" style="display:none;">
+                            [ ใส่รูปตระกูล Stay Gold ]
+                            <code>images/staygold.png</code>
+                        </div>
+                    </div>
+                    <div class="char-info">
+                        <div class="char-name">ตระกูล Stay Gold ทั้งหมด</div>
+                        <div class="char-series">Uma Musume</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. เพลงที่ฟังมากที่สุด & รีวิว ================= -->
+        <section class="box">
+            <h2 class="section-title">
+                <small>คลิกเล่นได้</small>
+                เพลงที่ฟังมากที่สุด
+            </h2>
+
+            <div class="genre-badge">อะไรสักอย่างที่เรียกว่าแนวเพลง</div>
+
+            <ul class="track-list" id="track-list">
+                <li class="track-item playing" onclick="playTrack(0)">
+                    <span class="track-num">01</span>
+                    <div class="track-detail">
+                        <div class="track-name">結婚行進曲</div>
+                        <div class="track-comment">"เพลงดีนะน่าจะติดเพลงนี้เลย"</div>
+                    </div>
+                    <span class="play-status">● PLAYING</span>
+                </li>
+                <li class="track-item" onclick="playTrack(1)">
+                    <span class="track-num">02</span>
+                    <div class="track-detail">
+                        <div class="track-name">Deep Cover</div>
+                        <div class="track-comment">"ไม่คิดว่าฟังอยู่"</div>
+                    </div>
+                    <span class="play-status">CLICK TO PLAY</span>
+                </li>
+                <li class="track-item" onclick="playTrack(2)">
+                    <span class="track-num">03</span>
+                    <div class="track-detail">
+                        <div class="track-name">Breath</div>
+                        <div class="track-comment">"บ่แม่นแนว มันส์อยู่"</div>
+                    </div>
+                    <span class="play-status">CLICK TO PLAY</span>
+                </li>
+                <li class="track-item" onclick="playTrack(3)">
+                    <span class="track-num">04</span>
+                    <div class="track-detail">
+                        <div class="track-name">グーフ・ホープ</div>
+                        <div class="track-comment">"บ่แม่นแนว"</div>
+                    </div>
+                    <span class="play-status">CLICK TO PLAY</span>
+                </li>
+                <li class="track-item" onclick="playTrack(4)">
+                    <span class="track-num">05</span>
+                    <div class="track-detail">
+                        <div class="track-name">Watson</div>
+                        <div class="track-comment">"ถึงเพลงมันจะร้องขึ้นๆลงๆก็ดีเหมือนกัน"</div>
+                    </div>
+                    <span class="play-status">CLICK TO PLAY</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ================= 5. แมวชื่อซีอิ๊ว (ไอ้ดำ) ================= -->
+        <section class="box">
+            <div class="cat-layout">
+                <div class="cat-photo-box">
+                    <img src="images/seeiw.png" alt="ซีอิ๊ว (ไอ้ดำ)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="img-fallback" style="display:none;">
+                        /\_/\<br>
+                        ( o.o )<br>
+                        > ^ <<br><br>
+                        ใส่รูปไอ้ดำได้ที่<br>
+                        <code>images/seeiw.png</code>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="cat-header">
+                        <div class="cat-name">แมวชื่อ: บักซีอิ๊ว</div>
+                        <div class="cat-alias">ฉายา: ไอ้ดำ</div>
+                    </div>
+                    <p class="cat-desc">
+                        ชื่อจริงในทะเบียนบ้านคือ <strong>"บักซีอิ๊ว"</strong> เรียกจริงคือ <strong>"ไอ้ดำ"</strong> 
+                        สิ่งมีชีวิตก้อนสีดำประจำบ้านที่พร้อมจะกลมกลืนไปกับความมืดในห้องเสมอ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. คนที่ชอบ (NEPO) ================= -->
+        <section class="box crush-box">
+            <h2 class="section-title">
+                <small>SPECIAL PEPO // VRCHAT</small>
+                คนที่ชอบ
+            </h2>
+            <div class="crush-layout">
+                <div class="crush-photo-box">
+                    <img src="images/nepo.png" alt="NEPO" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="img-fallback" style="display:none;">
+                        [ ใส่รูป NEPO / อวาตาร์ ]
+                        <code>images/nepo.png</code>
+                    </div>
+                </div>
+                <div class="crush-info">
+                    <div class="crush-name">NEPO</div>
+                    <div class="crush-tags">
+                        <span class="crush-badge">♂ ผู้ชาย</span>
+                        <span class="crush-badge">🇪🇸 สเปน (Spain)</span>
+                        <span class="crush-badge">🥽 เจอกันใน VRChat</span>
+                    </div>
+                    <p class="crush-desc">
+                        หนุ่มสเปนที่บังเอิญได้เจอกันในโลก <strong>VRChat</strong><br>
+                        หาเวลาไปเอาใจกับดากน่ะ เชียร์อยู่
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ตัวเล่น YouTube แบบซ่อนนอกหน้าจอ -->
+    <div class="yt-hidden-wrap">
+        <div id="yt-player"></div>
+    </div>
+
+    <!-- ปุ่มลอยควบคุมเพลงมุมขวาล่าง -->
+    <div class="floating-player">
+        <div class="fp-header">
+            <span class="fp-dot">●</span>
+            <span id="fp-track-title" class="fp-title">01. 結婚行進曲</span>
+        </div>
+        <div class="fp-controls">
+            <button class="fp-btn" onclick="prevTrack()" title="เพลงก่อนหน้า">|&lt;</button>
+            <button class="fp-btn fp-main-btn" onclick="togglePlayPause()" id="play-pause-btn">PLAY</button>
+            <button class="fp-btn" onclick="nextTrack()" title="เพลงถัดไป">&gt;|</button>
+        </div>
+        <div class="fp-volume">
+            <span class="vol-label">VOL</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+            <span id="vol-value" class="vol-num">50%</span>
+        </div>
+    </div>
+
+    <footer>
+        FOR ZIEN
+    </footer>
+
+    <!-- เชื่อมไฟล์ JavaScript -->
+    <script src="script.js"></script>
+    
+</body>
+</html>
